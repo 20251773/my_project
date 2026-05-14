@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шалгалтын тест — Хариултаа доор нь бич</title>
+<style>
+  :root{
+    --card-bg: #fff;
+    --page-bg: #f3f4f6;
+    --accent: #2563eb;
+    --muted: #6b7280;
+  }
+  body{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial;
+    background: var(--page-bg);
+    margin: 20px;
+    color: #111827;
+  }
+  .container{
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom: 18px;
+  }
+  h1{ font-size:1.25rem; margin:0; }
+  .controls button{
+    background:var(--accent);
+    color:white;
+    border:0;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .controls button.secondary{
+    background:transparent;
+    color:var(--accent);
+    border:2px solid var(--accent);
+  }
+
+  .card{
+    background:var(--card-bg);
+    padding:18px;
+    border-radius:10px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.05);
+    margin-bottom:12px;
+  }
+  .qnum{
+    font-weight:700;
+    color:var(--accent);
+    margin-right:8px;
+  }
+  .question{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .prompt{
+    flex:1;
+  }
+  textarea.answer{
+    width:100%;
+    min-height:70px;
+    margin-top:10px;
+    padding:10px;
+    font-size:0.95rem;
+    border-radius:8px;
+    border:1px solid #e5e7eb;
+    resize:vertical;
+  }
+  .correct{
+    margin-top:8px;
+    padding:8px 10px;
+    border-radius:8px;
+    background:#f8fafc;
+    color:var(--muted);
+    font-size:0.95rem;
+    display:none; /* нууцлагдсан */
+  }
+  .correct.visible{ display:block; color:#065f46; background:#ecfdf5; border:1px solid #bbf7d0; }
+
+  /* Print-friendly */
+  @media print{
+    body{ background:white; margin:0; }
+    .controls, header { display:none; }
+    .card{ box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; }
+    textarea.answer{ border:0; min-height:40px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>질문: 다음 질문에 답하세요</h1>
+      <div class="controls">
+        <button id="toggleAnswers">Show answers</button>
+        <button id="printBtn" class="secondary">Print</button>
+      </div>
+    </header>
+
+    <!-- Асуулт 1 -->
+    <section class="card" data-answer="Сөүл (Seoul)">
+      <div class="question">
+        <div class="qnum">1.</div>
+        <div class="prompt">
+          <div>Солонгос улсын нийслэл аль вэ?</div>
+          <textarea class="answer" placeholder="여기 답하세요..."></textarea>
+          <div class="correct">Зөв хариулт: <strong>Сөүл (Seoul)</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Асуулт 2 -->
+    <section class="card" data-answer="안녕하세요 = Сайн байна уу / Сайн байна">
+      <div class="question">
+        <div class="qnum">2.</div>
+        <div class="prompt">
+          <div>“안녕하세요” гэдэг үгийн утга юу вэ?</div>
+          <textarea class="answer" placeholder="Хариултаа энд бичнэ үү..."></textarea>
+          <div class="correct">Зөв хариулт: <strong>Сайн байна уу / Сайн байна</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Асуулт 3 -->
+    <section class="card" data-answer="감사합니다 = Баярлалаа">
+      <div class="question">
+        <div class="qnum">3.</div>
+        <div class="prompt">
+          <div>“감사합니다” гэж юуг илэрхийлдэг вэ?</div>
+          <textarea class="answer" placeholder="Хариултаа энд бичнэ үү..."></textarea>
+          <div class="correct">Зөв хариулт: <strong>Баярлалаа</strong></div>
+        </div>
+      </div>
+    </section>
+    <!-- Асуулт 4 -->
+     <div class="question">
+      <div class="qnum">4.</div>
+      <div class="prompt">
+        <div>"Cайн уу" гэхийг Солонгосоор юу гэдэг вэ?</div>
+        <textarea class="answer" placeholder="Хариултаа энд бичнэ үү..."></textarea>
+        <div class="correct">Зөв хариулт: <strong>안녕하세요</strong></div>
+      </div>
+     </div>
+     <section>
+    
+     
+
+
+    <!--  -->
+    <section style="text-align:center; margin-top:14px">
+      <small class="muted"></small>
+    </section>
+  </div>
+
+<script>
+  const toggleBtn = document.getElementById('toggleAnswers');
+  const printBtn = document.getElementById('printBtn');
+
+  toggleBtn.addEventListener('click', () => {
+    const cards = document.querySelectorAll('.card');
+    const showing = toggleBtn.dataset.showing === 'true';
+    cards.forEach(card => {
+      const ans = card.querySelector('.correct');
+      if(ans) ans.classList.toggle('visible', !showing);
+    });
+    toggleBtn.textContent = showing ? 'Show answers' : 'Hide answers';
+    toggleBtn.dataset.showing = (!showing).toString();
+  });
+
+  printBtn.addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
